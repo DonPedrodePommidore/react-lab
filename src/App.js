@@ -7,15 +7,8 @@ function App() {
       function handleChange(event) {
         setTitle(event.target.value);
         console.log(event.target.value);
-
     }
-      function handleChange(info) {
-        setTitle(info.target.value);
-           
-
-                                
-}
-                      
+             
     let message = "";
     if (title.length<5) {
                 message = "jest za krotki";
@@ -24,9 +17,12 @@ function App() {
               message = "jest ekstra"
 }           
             else {
+
               message = "jest za dlugi"
 
-                        }            
+                        }   
+ 
+                              
     return (
 
         <div>
@@ -37,8 +33,7 @@ function App() {
             {title.length > 0 && <div>{message}</div>}
             <div>{message}</div>
             <input type="text" value={title} onChange={handleChange}/>
-
-        </div>
+            <button onClick={() => alert(title)}>Pokaż tytuł filmu</button></div>
   );
 }
 
