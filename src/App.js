@@ -1,15 +1,32 @@
 import logo from './logo.svg';
 import './App.css';
+import {useState} from "react";
 
 function App() {
-  let title = 'Wall-E';
+  const [title, setTitle] = useState('Wall-E');
       function handleChange(event) {
-
+        setTitle(event.target.value);
         console.log(event.target.value);
 
     }
+      function handleChange(info) {
+        setTitle(info.target.value);
+           
 
+                                
+}
+                      
+    let message = "";
+    if (title.length<5) {
+                message = "jest za krotki";
+            }
+            else if (title.length<10) {
+              message = "jest ekstra"
+}           
+            else {
+              message = "jest za dlugi"
 
+                        }            
     return (
 
         <div>
@@ -17,8 +34,9 @@ function App() {
             <h1>My favourite movies to watch</h1>
 
             <h2>My favourite movie for today is {title}</h2>
-
-            <input type="text" onChange={handleChange}/>
+            {title.length > 0 && <div>{message}</div>}
+            <div>{message}</div>
+            <input type="text" value={title} onChange={handleChange}/>
 
         </div>
   );
